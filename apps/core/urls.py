@@ -1,9 +1,9 @@
 from django.urls import path
 
-from apps.core.views import IndexView
+from apps.core.views import Home
 
 app_name = 'core'
 
 urlpatterns = [
-    path('', IndexView.as_view(), name='home'),
+    path('', Home.as_view(), name='home'),
 ]

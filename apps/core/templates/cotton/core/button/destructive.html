@@ -1,0 +1,19 @@
+<c-vars label type size full disabled/>
+
+<button
+        type="{{ type|default:'button' }}"
+        class="
+    inline-flex items-center justify-center rounded-md font-semibold shadow-sm
+    focus:outline-none focus:ring-2 focus:ring-rose-300 transition
+    {% if full %}w-full{% endif %}
+    {% if size == 'sm' %} text-sm px-3 py-1.5
+    {% elif size == 'lg' %} text-base px-5 py-3
+    {% else %} text-sm px-4 py-2
+    {% endif %}
+    bg-rose-600 text-white hover:bg-rose-700
+    {% if disabled %} opacity-60 cursor-not-allowed{% endif %}
+  "
+        {% if disabled %}disabled{% endif %}
+>
+    {{ label }}
+</button>

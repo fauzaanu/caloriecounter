@@ -13,7 +13,7 @@ FIRST_PARTY_APPS = [
     # The management command improves the manage.py startapp command to automatically add apps inside this list
     'onlydjango',
     # Your django apps go below
-'apps.core',
+    'apps.core',
 ]
 
 ALL_AUTH_APPS = [
@@ -48,8 +48,6 @@ DJANGO_APPS = [
     "django.contrib.sites",
     "django.contrib.sitemaps",
 ]
-
-
 
 INSTALLED_APPS = (DJANGO_APPS + ALL_AUTH_APPS + THIRD_PARTY_APPS +
                   FIRST_PARTY_APPS)
@@ -180,3 +178,15 @@ SITE_NAME = os.getenv("SITE_NAME")
 #     "MaxAgeSeconds": 1
 #   }
 # ]
+
+SITE_AUTHOR = ""
+SITE_KEYWORDS = ""
+SITE_DESCRIPTION = ""
+OG_TYPE = ""
+OG_TITLE = ""
+OG_DESCRIPTION = ""
+OG_IMAGE = ""
+TWITTER_CARD = ""
+TWITTER_TITLE = ""
+TWITTER_DESCRIPTION = ""
+TWITTER_IMAGE = ""

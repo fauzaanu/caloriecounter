@@ -1,0 +1,278 @@
+<c-core.layout>
+  <c-core.header
+    heading="Meal & Weight Tracker"
+    description="Log meals, calories, and daily weight. See trends at a glance."
+  />
+
+  <main class="grid gap-8 lg:grid-cols-3">
+    <section
+      class="lg:col-span-2 rounded-xl bg-white/95 p-6 shadow-xl ring-1 ring-emerald-900/10"
+    >
+      <h2 class="text-lg font-semibold text-emerald-900">Add Meal</h2>
+      <form class="mt-4 grid gap-4" enctype="multipart/form-data">
+        <div class="grid gap-2 sm:grid-cols-2">
+          <div>
+            <label
+              for="meal-day"
+              class="block text-sm font-medium text-emerald-900"
+              >Day</label
+            >
+            <select
+              id="meal-day"
+              name="date"
+              class="mt-1 w-full rounded-md border-emerald-200 bg-white px-3 py-2 text-emerald-900 shadow-sm focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+            >
+              <option value="">Select a day</option>
+            </select>
+          </div>
+          <div>
+            <label
+              for="meal-timestamp"
+              class="block text-sm font-medium text-emerald-900"
+              >Timestamp</label
+            >
+            <input
+              id="meal-timestamp"
+              name="timestamp"
+              type="datetime-local"
+              class="mt-1 w-full rounded-md border-emerald-200 bg-white px-3 py-2 text-emerald-900 shadow-sm focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label
+            for="meal-description"
+            class="block text-sm font-medium text-emerald-900"
+            >Meal Description</label
+          >
+          <textarea
+            id="meal-description"
+            name="meal_description"
+            rows="3"
+            placeholder="e.g., Grilled chicken salad with olive oil dressing"
+            class="mt-1 w-full rounded-md border-emerald-200 bg-white px-3 py-2 text-emerald-900 shadow-sm focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+          ></textarea>
+        </div>
+
+        <div class="grid gap-2 sm:grid-cols-2">
+          <div>
+            <label
+              for="meal-picture"
+              class="block text-sm font-medium text-emerald-900"
+              >Meal Picture</label
+            >
+            <input
+              id="meal-picture"
+              name="meal_picture"
+              type="file"
+              accept="image/*"
+              class="mt-1 block w-full text-emerald-900 file:mr-4 file:rounded-md file:border-0 file:bg-emerald-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-emerald-700"
+            />
+          </div>
+          <div>
+            <label
+              for="meal-voice"
+              class="block text-sm font-medium text-emerald-900"
+              >Voice Note</label
+            >
+            <input
+              id="meal-voice"
+              name="meal_description_voice"
+              type="file"
+              accept="audio/*"
+              class="mt-1 block w-full text-emerald-900 file:mr-4 file:rounded-md file:border-0 file:bg-emerald-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-emerald-700"
+            />
+          </div>
+        </div>
+
+        <div class="grid gap-2 sm:grid-cols-2">
+          <div>
+            <label
+              for="meal-calories"
+              class="block text-sm font-medium text-emerald-900"
+              >Estimated Calories</label
+            >
+            <input
+              id="meal-calories"
+              name="estimated_calories"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              class="mt-1 w-full rounded-md border-emerald-200 bg-white px-3 py-2 text-emerald-900 shadow-sm focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+              placeholder="e.g., 540"
+              required
+            />
+          </div>
+          <div class="flex items-end">
+            <c-core.button
+              label="Save Meal"
+              type="submit"
+              variant="primary"
+              size="md"
+              full="true"
+            />
+          </div>
+        </div>
+      </form>
+
+      <div class="mt-8">
+        <h3 class="text-base font-semibold text-emerald-900">Today’s Meals</h3>
+        <div id="meals-list" class="mt-3 space-y-3">
+          <div
+            class="rounded-lg border border-emerald-100 bg-emerald-50/60 p-4"
+          >
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-medium text-emerald-900">
+                  Example: Oatmeal with berries
+                </p>
+                <p class="text-xs text-emerald-800/80">2025-09-06 08:15</p>
+              </div>
+              <span
+                class="rounded-full bg-emerald-600/90 px-3 py-1 text-xs font-semibold text-white"
+                >350 kcal</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="rounded-xl bg-white/95 p-6 shadow-xl ring-1 ring-emerald-900/10"
+    >
+      <h2 class="text-lg font-semibold text-emerald-900">Daily Weight</h2>
+
+      <form class="mt-4 grid gap-4">
+        <div>
+          <label
+            for="day-date"
+            class="block text-sm font-medium text-emerald-900"
+            >Date</label
+          >
+          <input
+            id="day-date"
+            name="date"
+            type="date"
+            class="mt-1 w-full rounded-md border-emerald-200 bg-white px-3 py-2 text-emerald-900 shadow-sm focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+          />
+        </div>
+
+        <div class="grid gap-2 sm:grid-cols-2">
+          <div>
+            <label
+              for="weight"
+              class="block text-sm font-medium text-emerald-900"
+              >Weight (kg)</label
+            >
+            <input
+              id="weight"
+              name="weight"
+              type="number"
+              step="0.1"
+              min="0"
+              class="mt-1 w-full rounded-md border-emerald-200 bg-white px-3 py-2 text-emerald-900 shadow-sm focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+              placeholder="e.g., 72.4"
+              required
+            />
+          </div>
+          <div>
+            <label
+              for="weight-diff"
+              class="block text-sm font-medium text-emerald-900"
+              >Weight Δ (kg)</label
+            >
+            <input
+              id="weight-diff"
+              name="weight_difference"
+              type="number"
+              step="0.1"
+              class="mt-1 w-full rounded-md border-emerald-200 bg-white px-3 py-2 text-emerald-900 shadow-sm focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"
+              placeholder="Auto-calculated"
+              disabled
+            />
+          </div>
+        </div>
+
+        <c-core.button
+          label="Save Day"
+          type="submit"
+          variant="primary"
+          size="md"
+        />
+      </form>
+
+      <div class="mt-8">
+        <h3 class="text-base font-semibold text-emerald-900">Recent Days</h3>
+        <div class="mt-3 space-y-3">
+          <div
+            class="flex items-center justify-between rounded-lg border border-emerald-100 bg-emerald-50/60 p-4"
+          >
+            <div>
+              <p class="text-sm font-medium text-emerald-900">2025-09-06</p>
+              <p class="text-xs text-emerald-800/80">Total: 890 kcal</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-semibold text-emerald-900">72.4 kg</p>
+              <p class="text-xs text-emerald-800/80">Δ +0.3 kg</p>
+            </div>
+          </div>
+          <div
+            class="flex items-center justify-between rounded-lg border border-emerald-100 bg-emerald-50/60 p-4"
+          >
+            <div>
+              <p class="text-sm font-medium text-emerald-900">2025-09-05</p>
+              <p class="text-xs text-emerald-800/80">Total: 1,240 kcal</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-semibold text-emerald-900">72.1 kg</p>
+              <p class="text-xs text-emerald-800/80">Δ -0.2 kg</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lg:col-span-3">
+      <div
+        class="rounded-xl bg-white/95 p-6 shadow-xl ring-1 ring-emerald-900/10"
+      >
+        <h2 class="text-lg font-semibold text-emerald-900">
+          Summary & Trends
+        </h2>
+        <div
+          class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-emerald-900"
+        >
+          <div
+            class="rounded-lg border border-emerald-100 bg-emerald-50/60 p-4"
+          >
+            <p class="text-xs text-emerald-800/80">Today Calories</p>
+            <p class="mt-1 text-2xl font-semibold">890</p>
+          </div>
+          <div
+            class="rounded-lg border border-emerald-100 bg-emerald-50/60 p-4"
+          >
+            <p class="text-xs text-emerald-800/80">7-day Avg Calories</p>
+            <p class="mt-1 text-2xl font-semibold">1,120</p>
+          </div>
+          <div
+            class="rounded-lg border border-emerald-100 bg-emerald-50/60 p-4"
+          >
+            <p class="text-xs text-emerald-800/80">Current Weight</p>
+            <p class="mt-1 text-2xl font-semibold">72.4 kg</p>
+          </div>
+          <div
+            class="rounded-lg border border-emerald-100 bg-emerald-50/60 p-4"
+          >
+            <p class="text-xs text-emerald-800/80">7-day Weight Δ</p>
+            <p class="mt-1 text-2xl font-semibold">-0.6 kg</p>
+          </div>
+        </div>
+        <div
+          class="mt-6 h-48 w-full rounded-lg border border-emerald-100 bg-gradient-to-br from-emerald-50 to-emerald-100"
+        ></div>
+      </div>
+    </section>
+  </main>
+</c-core.layout>

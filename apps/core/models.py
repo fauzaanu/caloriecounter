@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from django.db import models
 from django.db.models import Max
 
@@ -6,7 +8,7 @@ from django.db.models import Max
 
 
 class Meal(models.Model):
-    timestamp = models.DateTimeField(auto_now_add=True)
+    timestamp = models.DateTimeField(null=True, blank=True)
     date = models.ForeignKey('Day', on_delete=models.CASCADE)
     meal_description = models.TextField()
 
@@ -15,6 +17,11 @@ class Meal(models.Model):
     meal_description_voice = models.FileField(null=True, blank=True)
 
     estimated_calories = models.IntegerField()
+
+    def save(self, *args, **kwargs):
+        if self.timestamp is None:
+            self.timestamp = datetime.now()
+        super().save(*args, **kwargs)
 
 
 class Day(models.Model):
@@ -27,7 +34,6 @@ class Day(models.Model):
 
     # and so... we can also check the prev recorded Day and see
     # what was its weight. which is how we get the weight difference
-
 
     def save(self, *args, **kwargs):
         # Calculate weight_difference before saving

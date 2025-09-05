@@ -9,5 +9,41 @@ from django.views import View
 
 
 # Create your views here.
-class IndexView(View):
-    pass
+
+class Home(View):
+    def get(self, request, *args, **kwargs):
+        context = {
+
+        }
+        return render(request, "core/meals.html", context)
+
+    def post(self, request, *args, **kwargs):
+        """Adding of meals"""
+        context = {
+
+        }
+        return render(request, "core/meals.html", context)
+
+
+class DeleteMeal(View):
+    def post(self, request, *args, **kwargs):
+        context = {
+
+        }
+        return render(request, "core/meals.html", context)
+
+
+class UpdateMeal(View):
+    def post(self, request, *args, **kwargs):
+        context = {
+
+        }
+        return render(request, "core/meals.html", context)
+
+
+class AskAI(View):
+    def post(self, request, *args, **kwargs):
+        context = {
+
+        }
+        return render(request, "core/meals.html", context)
