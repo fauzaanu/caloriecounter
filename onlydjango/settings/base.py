@@ -13,6 +13,7 @@ FIRST_PARTY_APPS = [
     # The management command improves the manage.py startapp command to automatically add apps inside this list
     'onlydjango',
     # Your django apps go below
+'apps.core',
 ]
 
 ALL_AUTH_APPS = [
